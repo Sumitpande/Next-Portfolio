@@ -4,6 +4,7 @@ import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlipWords } from "@/components/ui/flip-words";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
+import { Magnetic } from "@/components/ui/magnetic";
 import { revealEase } from "@/components/ui/reveal";
 import data from "@/data/index.json";
 import { footerText } from "@/lib/site";
@@ -50,14 +51,18 @@ export default function Hero({ socials }) {
       </motion.p>
 
       <motion.div variants={heroItem} className="my-4 flex items-center gap-4">
-        <Button asChild className="h-10 rounded-full px-5">
-          <a href={data.contact.resume} target="_blank" rel="noopener noreferrer">
-            <FileText aria-hidden="true" />
-            Resume
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </Button>
-        <CopyEmailButton email={data.contact.email.replace(/^mailto:/, "")} />
+        <Magnetic>
+          <Button asChild className="h-10 rounded-full px-5">
+            <a href={data.contact.resume} target="_blank" rel="noopener noreferrer">
+              <FileText aria-hidden="true" />
+              Resume
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </Button>
+        </Magnetic>
+        <Magnetic>
+          <CopyEmailButton email={data.contact.email.replace(/^mailto:/, "")} />
+        </Magnetic>
       </motion.div>
 
       <motion.div variants={heroItem} className="mt-4 -ml-2">

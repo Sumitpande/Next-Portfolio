@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 
 import React, { useEffect, useRef, useState } from "react";
+import { Magnetic } from "@/components/ui/magnetic";
 
 export const Navbar = ({ children, className }) => {
   const { scrollY } = useScroll();
@@ -122,7 +123,9 @@ export const NavItems = ({ items, className, onItemClick, activeId }) => {
             />
           )}
 
-          <span className="relative z-20">{item.name}</span>
+          <Magnetic strength={0.25} max={6} className="relative z-20">
+            <span>{item.name}</span>
+          </Magnetic>
         </a>
       ))}
     </motion.div>

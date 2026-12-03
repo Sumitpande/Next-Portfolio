@@ -1,4 +1,5 @@
 import { Github, Linkedin } from "lucide-react";
+import { Magnetic } from "@/components/ui/magnetic";
 import data from "@/data/index.json";
 
 const lucideIcons = { github: Github, linkedin: Linkedin };
@@ -32,16 +33,18 @@ export default function Socials() {
     <ul className="flex items-center gap-2" aria-label="Social links">
       {data.socials.map((item) => (
         <li key={item.platform}>
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${item.platform} (opens in a new tab)`}
-            title={item.platform}
-            className="flex size-9 items-center justify-center rounded-full text-gray-500 outline-none transition-colors hover:bg-accent hover:text-gray-900 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            <SocialIcon item={item} />
-          </a>
+          <Magnetic strength={0.4} max={8}>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.platform} (opens in a new tab)`}
+              title={item.platform}
+              className="flex size-9 items-center justify-center rounded-full text-gray-500 outline-none transition-colors hover:bg-accent hover:text-gray-900 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-neutral-400 dark:hover:text-neutral-100"
+            >
+              <SocialIcon item={item} />
+            </a>
+          </Magnetic>
         </li>
       ))}
     </ul>

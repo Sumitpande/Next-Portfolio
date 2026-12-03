@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { useFinePointer } from "@/lib/use-fine-pointer";
 
 // Ring appearance per hover context. Sizes are in px.
 const ringStates = {
@@ -42,25 +43,8 @@ function resolveContext(target) {
   return { state: "default" };
 }
 
-function useCursorEnabled() {
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setEnabled(fine.matches && !reduce.matches);
-    update();
-    fine.addEventListener("change", update);
-    reduce.addEventListener("change", update);
-    return () => {
-      fine.removeEventListener("change", update);
-      reduce.removeEventListener("change", update);
-    };
-  }, []);
-  return enabled;
-}
-
 export function CustomCursor() {
-  const enabled = useCursorEnabled();
+  const enabled = useFinePointer();
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const ringX = useSpring(x, { stiffness: 500, damping: 40, mass: 0.5 });
