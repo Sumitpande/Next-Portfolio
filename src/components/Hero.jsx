@@ -8,6 +8,7 @@ import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { revealEase } from "@/components/ui/reveal";
 import data from "@/data/index.json";
 import { footerText } from "@/lib/site";
+import { VisitCounter } from "@/components/VisitCounter";
 
 const words = ["Developer", "Software Engineer"];
 
@@ -75,9 +76,10 @@ export default function Hero({ socials }) {
       </motion.div>
       <motion.footer
         variants={heroItem}
-        className="mt-auto hidden pt-8 pb-6 text-gray-500 lg:block dark:text-neutral-400"
+        className="mt-auto hidden flex-col items-start gap-2 pt-8 pb-6 text-gray-500 lg:flex dark:text-neutral-400"
       >
-        {footerText}
+        <VisitCounter />
+        <p>{footerText}</p>
       </motion.footer>
     </motion.header>
   );

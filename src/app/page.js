@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/reveal";
 import data from "@/data/index.json";
 import { cn } from "@/lib/utils";
 import { footerText } from "@/lib/site";
+import { VisitCounter } from "@/components/VisitCounter";
 
 function Section({ id, title, className, children }) {
   return (
@@ -66,8 +67,9 @@ export default function Home() {
             </Section>
           </div>
         </main>
-        <footer className="mt-10 mb-5 text-center text-gray-500 lg:hidden dark:text-neutral-400">
-          {footerText}
+        <footer className="mt-10 mb-5 flex flex-col items-center gap-2 text-center text-gray-500 lg:hidden dark:text-neutral-400">
+          <VisitCounter />
+          <p>{footerText}</p>
         </footer>
       </div>
     </DotBackground>
