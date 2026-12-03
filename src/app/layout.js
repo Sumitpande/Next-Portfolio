@@ -3,6 +3,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 import data from "@/data/index.json";
 import { siteDescription, siteUrl } from "@/lib/site";
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           {children}
+          <CustomCursor />
         </ThemeProvider>
       </body>
     </html>

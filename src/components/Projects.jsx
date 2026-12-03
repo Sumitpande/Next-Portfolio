@@ -33,6 +33,8 @@ const ProjectItem = ({ image, tags, title, description, link, live }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${title} live demo (opens in a new tab)`}
+                        data-cursor="label"
+                        data-cursor-label="view"
                       >
                         <Eye aria-hidden="true" />
                       </a>
@@ -44,6 +46,8 @@ const ProjectItem = ({ image, tags, title, description, link, live }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${title} source code (opens in a new tab)`}
+                      data-cursor="label"
+                      data-cursor-label="</>"
                     >
                       <SquareTerminal aria-hidden="true" /> Code
                     </a>

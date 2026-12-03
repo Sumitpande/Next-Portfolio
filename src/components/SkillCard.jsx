@@ -34,6 +34,7 @@ export const SkillCard = ({ name, icon, color }) => {
       variants={skillCardVariants}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className="group list-none"
+      data-cursor="skill"
       style={{ "--skill": color, "--skill-dark": darkModeColor(color) }}
     >
       <div className="relative flex h-full min-h-[120px] flex-col items-center justify-center space-y-3 p-4">

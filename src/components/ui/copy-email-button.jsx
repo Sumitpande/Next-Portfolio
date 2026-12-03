@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
+import { CustomButton } from "@/components/ui/moving-border";
 import { cn } from "@/lib/utils";
 
-/** Copies an email address to the clipboard with brief visual + screen-reader feedback. */
+/** Primary contact CTA: copies the email address with visual + screen-reader feedback. */
 export function CopyEmailButton({ email, className }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef();
@@ -26,30 +27,36 @@ export function CopyEmailButton({ email, className }) {
 
   return (
     <>
-      <button
+      <CustomButton
         type="button"
         onClick={copy}
+        title={email}
         aria-label={copied ? "Email copied" : `Copy email address ${email}`}
-        title={copied ? "Copied!" : "Copy email"}
+        borderRadius="1.75rem"
+        containerClassName={cn("h-10 w-36 cursor-pointer", className)}
         className={cn(
-          "relative flex size-10 items-center justify-center rounded-full border text-gray-500 outline-none transition-colors hover:bg-accent hover:text-gray-900 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-neutral-400 dark:hover:text-neutral-100",
-          copied && "text-emerald-600 dark:text-emerald-400",
-          className
+          "gap-2 border-neutral-200 bg-white text-black dark:border-slate-800 dark:bg-slate-900 dark:text-white",
+          copied && "text-emerald-600 dark:text-emerald-400"
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
-            key={copied ? "check" : "copy"}
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.6, opacity: 0 }}
+            key={copied ? "copied" : "copy"}
+            initial={{ y: 6, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -6, opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="flex"
+            className="flex items-center gap-2"
           >
-            {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+            {copied ? (
+              <Check className="size-4" aria-hidden="true" />
+            ) : (
+              <Copy className="size-4" aria-hidden="true" />
+            )}
+            {copied ? "Copied!" : "Copy email"}
           </motion.span>
         </AnimatePresence>
-      </button>
+      </CustomButton>
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? "Email copied to clipboard" : ""}
       </span>

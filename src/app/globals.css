@@ -110,3 +110,12 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* Custom cursor replaces the system one only while it's active (fine pointers). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}

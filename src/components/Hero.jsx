@@ -1,9 +1,8 @@
 "use client";
 import { motion } from "motion/react";
-import { FileText, Mail } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlipWords } from "@/components/ui/flip-words";
-import { CustomButton } from "@/components/ui/moving-border";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { revealEase } from "@/components/ui/reveal";
 import data from "@/data/index.json";
@@ -58,16 +57,6 @@ export default function Hero({ socials }) {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </Button>
-        <CustomButton
-          as="a"
-          href={data.contact.email}
-          borderRadius="1.75rem"
-          containerClassName="h-10 w-32"
-          className="gap-2 bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800"
-        >
-          <Mail className="size-4" aria-hidden="true" />
-          Hire me
-        </CustomButton>
         <CopyEmailButton email={data.contact.email.replace(/^mailto:/, "")} />
       </motion.div>
 
