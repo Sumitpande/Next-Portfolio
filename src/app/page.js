@@ -67,8 +67,8 @@ export default function Home() {
             </Section>
           </div>
         </main>
-        <footer className="mt-10 mb-5 flex flex-col items-center gap-2 text-center text-gray-500 lg:hidden dark:text-neutral-400">
-          <VisitCounter />
+        <footer className="mt-10 mb-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-gray-500 lg:hidden dark:text-neutral-400">
+          <VisitCounter className="after:ml-0.5 after:content-['·']" />
           <p>{footerText}</p>
         </footer>
       </div>

@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CustomCursor } from "@/components/ui/custom-cursor";
+import { TerminalLauncher } from "@/components/terminal/terminal-launcher";
 import data from "@/data/index.json";
 import { siteDescription, siteUrl } from "@/lib/site";
 
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           {children}
+          <TerminalLauncher />
           <CustomCursor />
         </ThemeProvider>
       </body>

@@ -10,13 +10,13 @@ import {
   MobileNavMenu,
   MobileNavItem,
 } from "@/components/ui/resizable-navbar";
-import { MoonStar, Sun } from "lucide-react";
+import { MoonStar, SquareTerminal, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { Button } from "./ui/button";
 import { motion, AnimatePresence } from "motion/react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
+import { openTerminal } from "@/components/terminal/terminal-launcher";
 
 const navItems = [
   {
@@ -44,6 +44,45 @@ function ThemeIcon({ mounted, resolvedTheme }) {
     <Sun className="h-5 w-5" />
   ) : (
     <MoonStar className="h-5 w-5" />
+  );
+}
+
+const iconButtonClass =
+  "relative flex size-10 items-center justify-center rounded-full text-black outline-none transition-colors hover:bg-gray-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-white dark:hover:bg-neutral-800";
+
+function ThemeButton({ onClick, mounted, resolvedTheme, className }) {
+  const label =
+    mounted && resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  return (
+    <button type="button" onClick={onClick} aria-label={label} title={label} className={cn(iconButtonClass, className)}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={mounted ? resolvedTheme : "placeholder"}
+          className="flex"
+          initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
+          animate={{ rotate: 0, opacity: 1, scale: 1 }}
+          exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.2 }}
+        >
+          <ThemeIcon mounted={mounted} resolvedTheme={resolvedTheme} />
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
+}
+
+function TerminalButton({ className }) {
+  return (
+    <button
+      type="button"
+      onClick={openTerminal}
+      aria-label="Open terminal"
+      aria-keyshortcuts="` Control+K"
+      title="Terminal ( ` )"
+      className={cn(iconButtonClass, className)}
+    >
+      <SquareTerminal className="h-5 w-5" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -154,30 +193,14 @@ export function NavbarDemo() {
       <NavBody>
         <NavbarLogo />
         <NavItems items={navItems} activeId={activeId} />
-        <div className="flex items-center gap-4">
-          <Button
-            className="z-40 rounded-full border-none"
-            variant="outline"
-            size="icon"
+        <div className="flex items-center gap-1">
+          <TerminalButton className="z-40" />
+          <ThemeButton
+            className="z-40"
             onClick={toggleTheme}
-            aria-label={
-              mounted && resolvedTheme === "dark"
-                ? "Switch to light theme"
-                : "Switch to dark theme"
-            }
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={mounted ? resolvedTheme : "placeholder"}
-                initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
-                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <ThemeIcon mounted={mounted} resolvedTheme={resolvedTheme} />
-              </motion.div>
-            </AnimatePresence>
-          </Button>
+            mounted={mounted}
+            resolvedTheme={resolvedTheme}
+          />
         </div>
       </NavBody>
 
@@ -185,10 +208,18 @@ export function NavbarDemo() {
       <MobileNav>
         <MobileNavHeader>
           <NavbarLogo />
-          <MobileNavToggle
-            isOpen={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          />
+          <div className="flex items-center">
+            <TerminalButton />
+            <ThemeButton
+              onClick={toggleTheme}
+              mounted={mounted}
+              resolvedTheme={resolvedTheme}
+            />
+            <MobileNavToggle
+              isOpen={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            />
+          </div>
         </MobileNavHeader>
 
         <MobileNavMenu
@@ -215,24 +246,6 @@ export function NavbarDemo() {
               </MobileNavItem>
             );
           })}
-          <MobileNavItem className="mt-1 border-t pt-2">
-            <Button
-              className="w-full justify-start"
-              variant="ghost"
-              onClick={toggleTheme}
-            >
-              <span className="flex items-center gap-2">
-                <ThemeIcon mounted={mounted} resolvedTheme={resolvedTheme} />
-                <span>
-                  {!mounted
-                    ? "Theme"
-                    : resolvedTheme === "dark"
-                    ? "Light Mode"
-                    : "Dark Mode"}
-                </span>
-              </span>
-            </Button>
-          </MobileNavItem>
         </MobileNavMenu>
       </MobileNav>
     </Navbar>

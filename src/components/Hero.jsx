@@ -72,9 +72,9 @@ export default function Hero({ socials }) {
       </motion.div>
       <motion.footer
         variants={heroItem}
-        className="mt-auto hidden flex-col items-start gap-2 pt-8 pb-6 text-gray-500 lg:flex dark:text-neutral-400"
+        className="mt-auto hidden flex-wrap items-center gap-x-2 gap-y-1 pt-8 pb-6 text-sm text-gray-500 lg:flex dark:text-neutral-400"
       >
-        <VisitCounter />
+        <VisitCounter className="after:ml-0.5 after:content-['·']" />
         <p>{footerText}</p>
       </motion.footer>
     </motion.header>
