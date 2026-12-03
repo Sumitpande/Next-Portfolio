@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { CircleSlash2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import {
   motion,
   AnimatePresence,
@@ -312,9 +313,16 @@ export const NavbarLogo = () => {
       href="#"
       onClick={scrollToTop}
       aria-label="Sumit Pande, back to top"
-      className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
+      className="group relative z-20 mr-4 flex items-center gap-2 px-2 py-1 text-sm font-normal text-black"
     >
-      <CircleSlash2 className="dark:text-white" height={20} width={20} />
+      <Image
+        src="/assets/images/avatar.webp"
+        alt=""
+        width={28}
+        height={28}
+        priority
+        className="size-7 object-contain transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+      />
 
       <span className="font-medium text-black dark:text-white">
         Sumit Pande
