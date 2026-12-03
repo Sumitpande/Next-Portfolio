@@ -3,12 +3,24 @@ import React from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useTransform,
 } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+
+// SVG geometry methods throw when the element isn't rendered (e.g. display:none).
+const safePathCall = (path, fn) => {
+  if (!path) return undefined;
+  try {
+    return fn(path);
+  } catch {
+    return undefined;
+  }
+};
 
 export function CustomButton({
   borderRadius = "1.75rem",
@@ -23,7 +35,7 @@ export function CustomButton({
   return (
     <Component
       className={cn(
-        "relative h-9 w-30 overflow-hidden bg-transparent p-[1px] text-xl",
+        "relative inline-block h-9 w-30 overflow-hidden bg-transparent p-[1px] text-xl",
         containerClassName
       )}
       style={{
@@ -67,10 +79,28 @@ export const MovingBorder = ({
   ...otherProps
 }) => {
   const pathRef = useRef();
+  const svgRef = useRef(null);
+  const lengthRef = useRef(0);
   const progress = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
+  const inView = useInView(svgRef);
+
+  // Cache the path length; re-measure only when the button resizes.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const measure = () => {
+      lengthRef.current = safePathCall(pathRef.current, (p) => p.getTotalLength()) ?? 0;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
 
   useAnimationFrame((time) => {
-    const length = pathRef.current?.getTotalLength();
+    if (reduceMotion || !inView) return;
+    const length = lengthRef.current;
     if (length) {
       const pxPerMillisecond = length / duration;
       progress.set((time * pxPerMillisecond) % length);
@@ -79,11 +109,11 @@ export const MovingBorder = ({
 
   const x = useTransform(
     progress,
-    (val) => pathRef.current?.getPointAtLength(val).x
+    (val) => safePathCall(pathRef.current, (p) => p.getPointAtLength(val).x) ?? 0
   );
   const y = useTransform(
     progress,
-    (val) => pathRef.current?.getPointAtLength(val).y
+    (val) => safePathCall(pathRef.current, (p) => p.getPointAtLength(val).y) ?? 0
   );
 
   const transform = useMotionTemplate`translateX(${x}px) translateY(${y}px) translateX(-50%) translateY(-50%)`;
@@ -91,6 +121,7 @@ export const MovingBorder = ({
   return (
     <>
       <svg
+        ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
         className="absolute h-full w-full"

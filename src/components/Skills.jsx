@@ -1,27 +1,40 @@
 "use client";
 
+import { motion } from "motion/react";
 import { SkillCard } from "./SkillCard";
 import data from "@/data/index.json";
 
+const gridVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.035 } },
+};
+
 export const SkillsSection = () => {
   return (
-    <section className="min-h-screen relative overflow-hidden">
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Skills grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 max-w-7xl mx-auto">
-          {data.skills.data
-            .flatMap((category) => category.items)
-            .map((skill, index) => (
+    <div className="relative flex flex-col gap-6 @container">
+      {data.skills.data.map((category) => (
+        <div key={category.category}>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {category.category}
+          </h3>
+          <motion.ul
+            variants={gridVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            className="grid grid-cols-2 gap-3 @sm:grid-cols-3 @xl:grid-cols-4 @3xl:grid-cols-5"
+          >
+            {category.items.map((skill) => (
               <SkillCard
                 key={skill.name}
                 name={skill.name}
                 icon={skill.icon}
                 color={skill.color}
-                index={index}
               />
             ))}
+          </motion.ul>
         </div>
-      </div>
-    </section>
+      ))}
+    </div>
   );
 };

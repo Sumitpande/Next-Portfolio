@@ -1,35 +1,49 @@
-"use client";
-
-import Link from "next/link";
-import { DynamicIcon } from "lucide-react/dynamic";
+import { Github, Linkedin } from "lucide-react";
 import data from "@/data/index.json";
+
+const lucideIcons = { github: Github, linkedin: Linkedin };
+
+function SocialIcon({ item }) {
+  if (item.local) {
+    // Mask the SVG so it inherits currentColor like the lucide icons.
+    return (
+      <span
+        aria-hidden="true"
+        className="block size-5 bg-current"
+        style={{
+          maskImage: `url(${item.local})`,
+          WebkitMaskImage: `url(${item.local})`,
+          maskSize: "contain",
+          WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center",
+          WebkitMaskPosition: "center",
+        }}
+      />
+    );
+  }
+  const Icon = lucideIcons[item.icon];
+  return Icon ? <Icon size={20} aria-hidden="true" /> : null;
+}
 
 export default function Socials() {
   return (
-    <div className="flex items-center gap-4">
+    <ul className="flex items-center gap-2" aria-label="Social links">
       {data.socials.map((item) => (
-        <Link
-          key={item.platform}
-          href={item.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {item?.local ? (
-            <img
-              src={item.local}
-              className="w-[22px] h-[22px] "
-              alt={item.name}
-            />
-          ) : (
-            <DynamicIcon
-              name={item.icon}
-              className="text-gray-500 hover:text-gray-800 dark:text-neutral-300 dark:hover:text-neutral-100"
-              width={22}
-              height={22}
-            />
-          )}
-        </Link>
+        <li key={item.platform}>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.platform} (opens in a new tab)`}
+            title={item.platform}
+            className="flex size-9 items-center justify-center rounded-full text-gray-500 outline-none transition-colors hover:bg-accent hover:text-gray-900 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-neutral-400 dark:hover:text-neutral-100"
+          >
+            <SocialIcon item={item} />
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

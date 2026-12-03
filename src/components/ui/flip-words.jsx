@@ -1,11 +1,16 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const FlipWords = ({ words, duration = 3000, className }) => {
   const [currentWord, setCurrentWord] = useState(words[0]);
   const [isAnimating, setIsAnimating] = useState(false);
+  const prefersReduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // Only switch after mount so server and first client render match.
+  const reduceMotion = mounted && prefersReduced;
 
   // thanks for the fix Julian - https://github.com/Julian-AT
   const startAnimation = useCallback(() => {
@@ -15,14 +20,27 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
   }, [currentWord, words]);
 
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+    if (isAnimating || reduceMotion) return;
+    const timer = setTimeout(startAnimation, duration);
+    return () => clearTimeout(timer);
+  }, [isAnimating, duration, startAnimation, reduceMotion]);
+
+  if (reduceMotion) {
+    return (
+      <span
+        className={cn(
+          "inline-block text-left text-neutral-900 dark:text-neutral-100",
+          className
+        )}
+      >
+        {words[0]}
+      </span>
+    );
+  }
 
   return (
     <AnimatePresence
+      mode="popLayout"
       onExitComplete={() => {
         setIsAnimating(false);
       }}
@@ -47,7 +65,6 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
           x: 40,
           filter: "blur(8px)",
           scale: 2,
-          position: "absolute",
         }}
         className={cn(
           "z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100",

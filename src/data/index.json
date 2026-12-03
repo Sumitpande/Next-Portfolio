@@ -31,7 +31,7 @@
         "category": "Backend & Architecture",
         "items": [
           { "name": "Node.js", "icon": ["fab", "node-js"], "color": "#339933" },
-          { "name": "TypeScript", "icon": "code", "color": "#3178C6" },
+          { "name": "TypeScript", "icon": ["fab", "typescript"], "color": "#3178C6" },
           { "name": "Java", "icon": ["fab", "java"], "color": "#f89820" },
           { "name": "Python", "icon": ["fab", "python"], "color": "#3776AB" },
           { "name": "REST APIs", "icon": "server", "color": "#6C63FF" },
@@ -63,7 +63,7 @@
       {
         "category": "Databases & Messaging",
         "items": [
-          { "name": "PostgreSQL", "icon": "database", "color": "#336791" },
+          { "name": "PostgreSQL", "icon": ["fab", "postgresql"], "color": "#336791" },
           { "name": "MongoDB", "icon": ["fab", "envira"], "color": "#47A248" },
           {
             "name": "Redis",
@@ -82,6 +82,23 @@
             "name": "Event-Driven Architecture",
             "icon": "bolt",
             "color": "#F59E0B"
+          }
+        ]
+      },
+      {
+        "category": "AI & LLMs",
+        "items": [
+          { "name": "Claude", "icon": ["fab", "claude"], "color": "#D97757" },
+          {
+            "name": "GitHub Copilot",
+            "icon": ["fab", "copilot"],
+            "color": "#8957E5"
+          },
+          { "name": "LLMs", "icon": ["fas", "brain"], "color": "#EC4899" },
+          {
+            "name": "RAG",
+            "icon": ["fas", "magnifying-glass"],
+            "color": "#0EA5E9"
           }
         ]
       },
@@ -138,9 +155,10 @@
       "icon": "linkedin"
     },
     {
-      "platform": "Twitter",
+      "platform": "X",
       "url": "https://x.com/sumitpande_/",
-      "icon": "twitter"
+      "icon": "twitter",
+      "local": "/assets/images/x.svg"
     },
     {
       "platform": "Leetcode",
@@ -152,6 +170,5 @@
   "contact": {
     "email": "mailto:pande.sumit122@gmail.com",
     "resume": "https://raw.githubusercontent.com/Sumitpande/Resume/main/SumitResume.pdf"
-  },
-  "footer": "© 2026 Sumit Pande. All rights reserved."
+  }
 }

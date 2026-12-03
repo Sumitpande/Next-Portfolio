@@ -1,7 +1,33 @@
-"use client";;
+"use client";
 import { memo, useCallback, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { animate } from "motion/react";
+import { animate, useReducedMotion } from "motion/react";
+
+// One shared pair of window listeners for every GlowingEffect instance.
+const subscribers = new Set();
+let lastPointer = null;
+const notify = (e) => subscribers.forEach((fn) => fn(e));
+const onPointerMove = (e) => {
+  if (e.pointerType === "touch") return;
+  lastPointer = e;
+  notify(e);
+};
+const onScroll = () => notify(lastPointer);
+
+function subscribe(fn) {
+  if (subscribers.size === 0) {
+    document.body.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  subscribers.add(fn);
+  return () => {
+    subscribers.delete(fn);
+    if (subscribers.size === 0) {
+      document.body.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
+    }
+  };
+}
 
 const GlowingEffect = memo(({
   blur = 0,
@@ -16,11 +42,13 @@ const GlowingEffect = memo(({
   disabled = true
 }) => {
   const containerRef = useRef(null);
-  const lastPosition = useRef({ x: 0, y: 0 });
   const animationFrameRef = useRef(0);
+  const angleAnimationRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const duration = reduceMotion ? 0 : movementDuration;
 
   const handleMove = useCallback((e) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !e) return;
 
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
@@ -31,12 +59,8 @@ const GlowingEffect = memo(({
       if (!element) return;
 
       const { left, top, width, height } = element.getBoundingClientRect();
-      const mouseX = e?.x ?? lastPosition.current.x;
-      const mouseY = e?.y ?? lastPosition.current.y;
-
-      if (e) {
-        lastPosition.current = { x: mouseX, y: mouseY };
-      }
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
 
       const center = [left + width * 0.5, top + height * 0.5];
       const distanceFromCenter = Math.hypot(mouseX - center[0], mouseY - center[1]);
@@ -67,33 +91,29 @@ const GlowingEffect = memo(({
       const angleDiff = ((targetAngle - currentAngle + 180) % 360) - 180;
       const newAngle = currentAngle + angleDiff;
 
-      animate(currentAngle, newAngle, {
-        duration: movementDuration,
+      angleAnimationRef.current?.stop();
+      angleAnimationRef.current = animate(currentAngle, newAngle, {
+        duration,
         ease: [0.16, 1, 0.3, 1],
         onUpdate: (value) => {
           element.style.setProperty("--start", String(value));
         },
       });
     });
-  }, [inactiveZone, proximity, movementDuration]);
+  }, [inactiveZone, proximity, duration]);
 
   useEffect(() => {
     if (disabled) return;
+    // Pointer-following glow is meaningless on touch-only devices.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const handleScroll = () => handleMove();
-    const handlePointerMove = (e) => handleMove(e);
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    document.body.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-
+    const unsubscribe = subscribe(handleMove);
     return () => {
+      unsubscribe();
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
-      window.removeEventListener("scroll", handleScroll);
-      document.body.removeEventListener("pointermove", handlePointerMove);
+      angleAnimationRef.current?.stop();
     };
   }, [handleMove, disabled]);
 

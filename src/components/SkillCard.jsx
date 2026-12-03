@@ -1,93 +1,64 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { fas } from "@fortawesome/free-solid-svg-icons";
-import { fab } from "@fortawesome/free-brands-svg-icons";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import { getSkillIcon } from "@/lib/skill-icons";
 
-library.add(fas, fab);
-// Different animation variants for variety
-const getAnimationVariant = (index) => {
-  const variants = [
-    // Slide from left
-    {
-      initial: { opacity: 0, x: -60, rotate: -10 },
-      animate: { opacity: 1, x: 0, rotate: 0 },
-    },
-    // Slide from right
-    {
-      initial: { opacity: 0, x: 60, rotate: 10 },
-      animate: { opacity: 1, x: 0, rotate: 0 },
-    },
-    // Slide from top
-    {
-      initial: { opacity: 0, y: -60, scale: 0.8 },
-      animate: { opacity: 1, y: 0, scale: 1 },
-    },
-    // Flip animation
-    {
-      initial: { opacity: 0, rotateY: 90, scale: 0.8 },
-      animate: { opacity: 1, rotateY: 0, scale: 1 },
-    },
-  ];
+// Styles are imported once in the root layout; don't inject them at runtime.
+config.autoAddCss = false;
 
-  return variants[index % variants.length];
+export const skillCardVariants = {
+  hidden: { opacity: 0, y: 16, scale: 0.95 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
-export const SkillCard = ({ name, icon, color, index }) => {
-  const variant = getAnimationVariant(index);
+// Near-black brand colours (Next.js, GitHub, Kafka...) vanish on a dark background.
+function darkModeColor(hex) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.05 ? "#e5e5e5" : hex;
+}
 
+export const SkillCard = ({ name, icon, color }) => {
   return (
-    <motion.div
-      initial={variant.initial}
-      animate={variant.animate}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.03,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      }}
-      whileHover={{
-        scale: 1.1,
-        rotate: [0, -5, 5, 0],
-        transition: { duration: 0.3 },
-      }}
-      className="group cursor-pointer"
+    <motion.li
+      variants={skillCardVariants}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="group list-none"
+      style={{ "--skill": color, "--skill-dark": darkModeColor(color) }}
     >
-      <div className="relative flex flex-col items-center justify-center space-y-3 p-6 h-full min-h-[140px]">
-        {/* Animated glow background */}
-        <motion.div
-          className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300"
-          style={{ backgroundColor: `${color}40` }}
+      <div className="relative flex h-full min-h-[120px] flex-col items-center justify-center space-y-3 p-4">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-2xl bg-[color-mix(in_srgb,var(--skill)_25%,transparent)] opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-[color-mix(in_srgb,var(--skill-dark)_20%,transparent)]"
         />
 
-        {/* Icon container */}
-        <motion.div
-          className="relative w-16 h-16 flex items-center justify-center"
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-        >
+        <div className="relative flex h-16 w-16 items-center justify-center">
           <div
-            className="absolute inset-0 rounded-2xl opacity-60"
-            style={{
-              background: `linear-gradient(135deg, ${color}30, ${color}10)`,
-            }}
+            aria-hidden="true"
+            className="absolute inset-0 rounded-2xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--skill)_19%,transparent),color-mix(in_srgb,var(--skill)_6%,transparent))] dark:bg-[linear-gradient(135deg,color-mix(in_srgb,var(--skill-dark)_16%,transparent),color-mix(in_srgb,var(--skill-dark)_5%,transparent))]"
           />
-
           <FontAwesomeIcon
-            className="w-9 h-9 relative z-10 drop-shadow-lg"
-            icon={icon}
+            className="relative z-10 h-9 w-9 text-[var(--skill)] drop-shadow-lg dark:text-[var(--skill-dark)]"
+            icon={getSkillIcon(icon)}
             size="2x"
-            style={{ color }}
+            aria-hidden="true"
           />
-        </motion.div>
+        </div>
 
-        {/* Skill name */}
-        <motion.h3
-          className="text-sm font-bold text-center text-foreground relative z-10"
-          whileHover={{ scale: 1.05 }}
-        >
+        <p className="relative z-10 text-center text-sm font-bold text-foreground">
           {name}
-        </motion.h3>
+        </p>
       </div>
-    </motion.div>
+    </motion.li>
   );
 };

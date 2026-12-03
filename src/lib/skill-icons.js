@@ -1,0 +1,78 @@
+// Explicit icon map so only the icons used in data/index.json are bundled.
+import {
+  faAws,
+  faClaude,
+  faConnectdevelop,
+  faCopilot,
+  faCss3,
+  faDocker,
+  faEnvira,
+  faGitAlt,
+  faGithub,
+  faHtml5,
+  faJava,
+  faJs,
+  faNodeJs,
+  faPostgresql,
+  faPython,
+  faReact,
+  faTypescript,
+  faVuejs,
+} from "@fortawesome/free-brands-svg-icons";
+import {
+  faBolt,
+  faBrain,
+  faCube,
+  faCubes,
+  faDatabase,
+  faInfinity,
+  faLayerGroup,
+  faMagnifyingGlass,
+  faN,
+  faNetworkWired,
+  faProjectDiagram,
+  faServer,
+  faStream,
+  faTable,
+} from "@fortawesome/free-solid-svg-icons";
+
+const icons = {
+  "fab:aws": faAws,
+  "fab:claude": faClaude,
+  "fab:connectdevelop": faConnectdevelop,
+  "fab:copilot": faCopilot,
+  "fab:css3": faCss3,
+  "fab:docker": faDocker,
+  "fab:envira": faEnvira,
+  "fab:git-alt": faGitAlt,
+  "fab:github": faGithub,
+  "fab:html5": faHtml5,
+  "fab:java": faJava,
+  "fab:js": faJs,
+  "fab:node-js": faNodeJs,
+  "fab:postgresql": faPostgresql,
+  "fab:python": faPython,
+  "fab:react": faReact,
+  "fab:typescript": faTypescript,
+  "fab:vuejs": faVuejs,
+  "fas:bolt": faBolt,
+  "fas:brain": faBrain,
+  "fas:cube": faCube,
+  "fas:cubes": faCubes,
+  "fas:database": faDatabase,
+  "fas:infinity": faInfinity,
+  "fas:layer-group": faLayerGroup,
+  "fas:magnifying-glass": faMagnifyingGlass,
+  "fas:n": faN,
+  "fas:network-wired": faNetworkWired,
+  "fas:project-diagram": faProjectDiagram,
+  "fas:server": faServer,
+  "fas:stream": faStream,
+  "fas:table": faTable,
+};
+
+/** Resolves a data icon spec ("name" or ["fab", "name"]) to an icon definition. */
+export function getSkillIcon(spec) {
+  const [prefix, name] = Array.isArray(spec) ? spec : ["fas", spec];
+  return icons[`${prefix}:${name}`] ?? faCube;
+}
