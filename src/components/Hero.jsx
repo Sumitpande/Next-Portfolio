@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FlipWords } from "@/components/ui/flip-words";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { Magnetic } from "@/components/ui/magnetic";
+import { HeroBackground } from "@/components/three/hero-background";
 import { revealEase } from "@/components/ui/reveal";
 import data from "@/data/index.json";
 import { footerText } from "@/lib/site";
@@ -29,8 +30,9 @@ export default function Hero({ socials }) {
       variants={heroContainer}
       initial="hidden"
       animate="show"
-      className="z-10 flex flex-col gap-1 lg:sticky lg:top-24 lg:min-h-[calc(100dvh-7rem)] lg:self-start"
+      className="relative z-10 flex flex-col gap-1 lg:sticky lg:top-24 lg:min-h-[calc(100dvh-7rem)] lg:self-start"
     >
+      <HeroBackground className="lg:-inset-x-16 lg:-inset-y-12 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]" />
       <motion.h1
         variants={heroItem}
         className="text-4xl text-nowrap font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-5xl"

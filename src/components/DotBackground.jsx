@@ -2,7 +2,8 @@ import { cn } from "@/lib/utils";
 
 export function DotBackground({ children }) {
   return (
-    <div className="relative min-h-dvh w-full bg-background">
+    // overflow-x-clip (not hidden) prevents stray horizontal scroll without breaking sticky.
+    <div className="relative min-h-dvh w-full overflow-x-clip bg-background">
       {/* Fixed, viewport-sized layer so the fade stays consistent on long pages. */}
       <div
         aria-hidden="true"

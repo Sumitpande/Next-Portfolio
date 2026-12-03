@@ -84,6 +84,7 @@ export function CustomCursor() {
     window.addEventListener("pointerup", onUp, { passive: true });
     return () => {
       root.classList.remove("has-custom-cursor");
+      setContext({ state: "hidden" });
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerover", onOver);
       root.removeEventListener("pointerleave", onLeave);
@@ -92,8 +93,8 @@ export function CustomCursor() {
     };
   }, [enabled, x, y, ringX, ringY]);
 
-  if (!enabled) return null;
-
+  // Stay mounted when disabled (hidden, no listeners) so toggling settings
+  // never removes a top-level <body> child.
   const { state, label, color } = context;
   const hideDot = state === "hidden" || state === "link" || state === "label" || state === "text";
   const skillColor = state === "skill" && color ? color : null;
@@ -103,8 +104,9 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      data-cursor-state={state}
+      data-cursor-state={enabled ? state : "disabled"}
       className="pointer-events-none fixed inset-0 z-[9999]"
+      style={{ display: enabled ? undefined : "none" }}
     >
       {/* Trailing ring */}
       <motion.div
