@@ -22,13 +22,21 @@ export function ExpandableList({ items, limit = 3, className }) {
             hidden.map((point, idx) => (
               <motion.li
                 key={`more-${idx}`}
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1], delay: idx * 0.03 }}
-                className="overflow-hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25, delay: idx * 0.03 }}
               >
-                {point}
+                {/* Height animates on an inner wrapper so overflow clipping doesn't hide the bullet. */}
+                <motion.div
+                  initial={{ height: 0 }}
+                  animate={{ height: "auto" }}
+                  exit={{ height: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1], delay: idx * 0.03 }}
+                  className="overflow-hidden"
+                >
+                  {point}
+                </motion.div>
               </motion.li>
             ))}
         </AnimatePresence>

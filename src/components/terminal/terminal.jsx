@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { X } from "lucide-react";
 import data from "@/data/index.json";
+import { aboutParagraphs } from "@/lib/site";
 
 const email = data.contact.email.replace(/^mailto:/, "");
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -128,7 +129,7 @@ export function Terminal({ open, onClose }) {
         print(`${data.name} — ${data.title}`);
         return;
       case "about":
-        print(data.summary.text);
+        print(...aboutParagraphs);
         return;
       case "ls":
         if (arg && arg !== "projects") break;

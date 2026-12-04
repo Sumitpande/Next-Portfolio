@@ -8,7 +8,7 @@ import Socials from "@/components/socials";
 import { Reveal } from "@/components/ui/reveal";
 import data from "@/data/index.json";
 import { cn } from "@/lib/utils";
-import { footerText } from "@/lib/site";
+import { aboutParagraphs, footerText } from "@/lib/site";
 import { VisitCounter } from "@/components/VisitCounter";
 
 function Section({ id, title, className, children }) {
@@ -54,7 +54,11 @@ export default function Home() {
               title={data.summary.title}
               className="text-black dark:text-neutral-400"
             >
-              <p>{data.summary.text}</p>
+              <div className="space-y-3">
+                {aboutParagraphs.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
             </Section>
             <Section id="experience" title={data.experience.title}>
               <Experience />

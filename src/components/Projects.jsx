@@ -6,7 +6,7 @@ import { ExpandableList } from "./ui/expandable-list";
 import { Button } from "./ui/button";
 import data from "@/data/index.json";
 
-const ProjectItem = ({ image, tags, title, description, link, live }) => {
+const ProjectItem = ({ image, tags, title, summary, description, link, live }) => {
   return (
     <Reveal as="li" className="list-none @container">
       <article className="group/card relative h-full rounded-2xl border p-2 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:border-neutral-300 hover:bg-accent/60 hover:shadow-lg hover:shadow-black/5 motion-reduce:hover:translate-y-0 md:rounded-3xl md:p-3 dark:hover:border-neutral-700 dark:hover:shadow-black/40">
@@ -55,6 +55,12 @@ const ProjectItem = ({ image, tags, title, description, link, live }) => {
                 </div>
               </div>
 
+              {summary && (
+                <p className="font-sans text-sm/[1.125rem] font-medium text-neutral-800 md:text-base/[1.375rem] dark:text-neutral-200">
+                  {summary}
+                </p>
+              )}
+
               <ExpandableList
                 items={description}
                 className="font-sans text-sm/[1.125rem] text-black md:text-base/[1.375rem] dark:text-neutral-400"
@@ -94,6 +100,7 @@ export default function Projects() {
           }
           tags={item.tags}
           title={item.name}
+          summary={item.summary}
           link={item.link}
           live={item.live}
           description={item.description}

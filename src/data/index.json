@@ -1,9 +1,15 @@
 {
   "name": "Sumit Pande",
   "title": "Full Stack Engineer specializing in backend systems, distributed architecture, and scalable real-time applications using Node.js, TypeScript, PostgreSQL, Redis, Kafka, and React.",
+  "tagline": "I build reliable, scalable web applications — from backend to browser.",
+  "roles": ["Full Stack Engineer", "Backend Specialist", "Distributed Systems Builder"],
   "summary": {
     "title": "About Me",
-    "text": "Full Stack Engineer with 4+ years specializing in backend systems, distributed architecture, and internal platform engineering. Experienced in building scalable real-time applications, microservices, event-driven systems, and developer platforms using Node.js, TypeScript, React, PostgreSQL, Redis, and Kafka. Strong expertise in system design, API architecture, schema modeling, authentication systems, and production-ready infrastructure. Known for owning greenfield products end-to-end — from architecture and schema design to deployment and optimization."
+    "careerStart": "2022-07",
+    "paragraphs": [
+      "I'm a full stack engineer with {years} years of experience, focused on backend systems, distributed architecture, and internal platforms. At Dassault Systèmes I help build greenfield enterprise products across the stack — from schema and API design to frontend and deployment.",
+      "I enjoy real-time, event-driven systems and building tools that save people time. I work mostly with Java, Spring Boot, Node.js, TypeScript, PostgreSQL, Vue.js, and React."
+    ]
   },
   "experience": {
     "title": "Experience",
@@ -12,15 +18,7 @@
         "title": "Software Engineering Specialist",
         "company": "Dassault Systèmes",
         "companyPage": "https://www.3ds.com/",
-        "duration": "July 2022 - Present",
-        "description": [
-          "Led end-to-end development of enterprise-grade internal platforms used across multiple teams, focusing on scalability, maintainability, and performance.",
-          "Built backend systems and APIs using Node.js and TypeScript, improving operational workflows and reducing manual effort through automation.",
-          "Designed and developed real-time and data-intensive features using distributed system principles and event-driven architecture.",
-          "Implemented AI-assisted tooling and workflow automation solutions to improve user productivity and platform usability.",
-          "Created reusable shared libraries and developer utilities adopted across multiple projects, improving development consistency and reducing duplication.",
-          "Collaborated closely with cross-functional teams on architecture design, code reviews, deployment workflows, and production support."
-        ]
+        "duration": "Jul 2022 — Present"
       }
     ]
   },
@@ -33,6 +31,7 @@
           { "name": "Node.js", "icon": ["fab", "node-js"], "color": "#339933" },
           { "name": "TypeScript", "icon": ["fab", "typescript"], "color": "#3178C6" },
           { "name": "Java", "icon": ["fab", "java"], "color": "#f89820" },
+          { "name": "Spring Boot", "icon": "leaf", "color": "#6DB33F" },
           { "name": "Python", "icon": ["fab", "python"], "color": "#3776AB" },
           { "name": "REST APIs", "icon": "server", "color": "#6C63FF" },
           { "name": "Microservices", "icon": "cubes", "color": "#4F46E5" },
@@ -120,12 +119,12 @@
     "data": [
       {
         "name": "Nexus",
+        "summary": "A horizontally scalable real-time chat platform with direct and group messaging and a Kafka-driven notification service.",
         "description": [
-          "Designed a horizontally scalable real-time messaging system supporting direct and group conversations using Redis Pub/Sub adapter for distributed WebSocket event fan-out.",
-          "Built a Notification Microservice consuming Kafka events and routing notifications to email and in-app channels with retry and dead-letter handling.",
-          "Implemented secure JWT authentication with HTTP-only refresh tokens, token rotation, reuse detection, and Redis-backed session management.",
-          "Modeled a normalized PostgreSQL schema with composite indexing and cursor-based pagination optimized for high-throughput message retrieval.",
-          "Architected the platform using Node.js, TypeScript, PostgreSQL, Redis, Kafka, Docker, and Socket.io following scalable microservice patterns."
+          "Scaled WebSockets horizontally using the Redis Pub/Sub adapter for cross-instance event fan-out.",
+          "Built a notification microservice that consumes Kafka events and routes them to email and in-app channels, with retries and dead-letter handling.",
+          "Implemented secure JWT authentication with HTTP-only refresh tokens, token rotation, reuse detection, and Redis-backed sessions.",
+          "Modeled a normalized PostgreSQL schema with composite indexes and cursor-based pagination for high-throughput message retrieval."
         ],
         "link": "https://github.com/Sumitpande/Nexus",
         "live": "",

@@ -1,71 +1,71 @@
-import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { Reveal } from "@/components/ui/reveal";
-import { ExpandableList } from "@/components/ui/expandable-list";
 import data from "@/data/index.json";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const ExperienceItem = ({ duration, title, description, company, companyPage }) => {
+const ExperienceItem = ({ duration, title, company, companyPage, isLast }) => {
+  const current = /present/i.test(duration);
+
   return (
-    <Reveal as="li" className="list-none @container">
-      <article className="group/card relative h-full rounded-2xl border p-2 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:border-neutral-300 hover:bg-accent/60 hover:shadow-lg hover:shadow-black/5 motion-reduce:hover:translate-y-0 md:rounded-3xl md:p-3 dark:hover:border-neutral-700 dark:hover:shadow-black/40">
-        <GlowingEffect
-          spread={40}
-          glow={true}
-          disabled={false}
-          proximity={64}
-          inactiveZone={0.01}
+    <Reveal as="li" className="relative list-none pl-8">
+      {/* Timeline rail + node */}
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          className="absolute top-5 bottom-[-1.25rem] left-[0.4375rem] w-px bg-neutral-200 dark:bg-neutral-800"
         />
-        <div className="relative flex h-full flex-col gap-6 overflow-hidden p-3 md:p-1">
-          <div className="relative flex flex-1 flex-col gap-2 @md:flex-row @md:justify-between @md:gap-4">
-            <p className="shrink-0 p-1 text-sm text-gray-500 text-nowrap @md:text-base @md:text-inherit dark:text-neutral-400">
-              {duration}
-            </p>
-            <div className="min-w-0 space-y-3">
-              <div className="flex flex-col justify-between">
-                <h3 className="-tracking-4 pt-0.5 font-sans font-semibold text-balance text-gray-900 dark:text-white">
-                  {title}
-                </h3>
-                <a
-                  href={companyPage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-500 hover:text-gray-800 dark:text-neutral-300 dark:hover:text-neutral-100"
-                >
-                  {company}
-                  <ExternalLink
-                    className="inline-block mb-1 ml-1"
-                    size={14}
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
+      )}
+      <span aria-hidden="true" className="absolute top-1.5 left-0 flex size-4 items-center justify-center">
+        {current && (
+          <span className="absolute inline-flex size-full rounded-full bg-emerald-500/40 motion-safe:animate-ping" />
+        )}
+        <span
+          className={
+            current
+              ? "relative size-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15"
+              : "relative size-2.5 rounded-full bg-neutral-300 dark:bg-neutral-600"
+          }
+        />
+      </span>
 
-              <ExpandableList
-                items={description}
-                className="font-sans text-sm/[1.125rem] text-black md:text-base/[1.375rem] dark:text-neutral-400"
-              />
-            </div>
-          </div>
+      <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-balance text-gray-900 dark:text-white">{title}</h3>
+          <a
+            href={companyPage}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/company inline-flex items-center gap-0.5 rounded text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-400 dark:hover:text-neutral-100"
+          >
+            {company}
+            <ArrowUpRight
+              className="size-3.5 transition-transform duration-200 group-hover/company:translate-x-0.5 group-hover/company:-translate-y-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
-      </article>
+        <p className="shrink-0 font-mono text-xs tracking-tight text-nowrap text-gray-500 sm:text-sm dark:text-neutral-500">
+          {duration}
+        </p>
+      </div>
     </Reveal>
   );
 };
 
 export default function Experience() {
+  const jobs = data.experience.data;
   return (
-    <ul className="flex flex-col gap-4">
-      {data.experience.data.map((item, index) => (
+    <ol className="flex flex-col gap-6 pt-1">
+      {jobs.map((item, index) => (
         <ExperienceItem
           key={index}
           duration={item.duration}
           title={item.title}
-          description={item.description}
           company={item.company}
           companyPage={item.companyPage}
+          isLast={index === jobs.length - 1}
         />
       ))}
-    </ul>
+    </ol>
   );
 }

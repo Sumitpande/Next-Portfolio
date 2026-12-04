@@ -11,7 +11,7 @@ import data from "@/data/index.json";
 import { footerText } from "@/lib/site";
 import { VisitCounter } from "@/components/VisitCounter";
 
-const words = ["Developer", "Software Engineer"];
+const words = data.roles;
 
 const heroContainer = {
   hidden: {},
@@ -49,7 +49,7 @@ export default function Hero({ socials }) {
         </span>
       </motion.div>
       <motion.p variants={heroItem} className="mt-4 max-w-xs leading-normal">
-        {data.title}
+        {data.tagline}
       </motion.p>
 
       <motion.div variants={heroItem} className="my-4 flex items-center gap-4">
