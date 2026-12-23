@@ -2,7 +2,11 @@
   "name": "Sumit Pande",
   "title": "Full Stack Engineer specializing in backend systems, distributed architecture, and scalable real-time applications using Node.js, TypeScript, PostgreSQL, Redis, Kafka, and React.",
   "tagline": "I build reliable, scalable web applications — from backend to browser.",
-  "roles": ["Full Stack Engineer", "Backend Specialist", "Distributed Systems Builder"],
+  "roles": [
+    "Full Stack Engineer",
+    "Backend Specialist",
+    "Distributed Systems Builder"
+  ],
   "summary": {
     "title": "About Me",
     "careerStart": "2022-07",
@@ -14,6 +18,12 @@
   "experience": {
     "title": "Experience",
     "data": [
+      {
+        "title": "Intern - Software Engineer",
+        "company": "Dassault Systèmes",
+        "companyPage": "https://www.3ds.com/",
+        "duration": "Jan 2022 — May 2022"
+      },
       {
         "title": "Software Engineering Specialist",
         "company": "Dassault Systèmes",
@@ -29,7 +39,11 @@
         "category": "Backend & Architecture",
         "items": [
           { "name": "Node.js", "icon": ["fab", "node-js"], "color": "#339933" },
-          { "name": "TypeScript", "icon": ["fab", "typescript"], "color": "#3178C6" },
+          {
+            "name": "TypeScript",
+            "icon": ["fab", "typescript"],
+            "color": "#3178C6"
+          },
           { "name": "Java", "icon": ["fab", "java"], "color": "#f89820" },
           { "name": "Spring Boot", "icon": "leaf", "color": "#6DB33F" },
           { "name": "Python", "icon": ["fab", "python"], "color": "#3776AB" },
@@ -62,7 +76,11 @@
       {
         "category": "Databases & Messaging",
         "items": [
-          { "name": "PostgreSQL", "icon": ["fab", "postgresql"], "color": "#336791" },
+          {
+            "name": "PostgreSQL",
+            "icon": ["fab", "postgresql"],
+            "color": "#336791"
+          },
           { "name": "MongoDB", "icon": ["fab", "envira"], "color": "#47A248" },
           {
             "name": "Redis",
